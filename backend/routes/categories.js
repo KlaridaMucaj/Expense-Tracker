@@ -12,12 +12,11 @@ router.get("/", async (req, res) => {
   } catch (err) {
     return res.status(500).json({ ok: false, error: err.message });
   }
+  
 });
 
 // POST create category
 router.post("/", async (req, res) => {
-  console.log("this is the req", req);
-
   try {
     const { name } = req.body;
     if (!name) return res.status(400).json({ ok: false, error: "Name is required" });
